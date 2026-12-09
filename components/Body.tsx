@@ -32,11 +32,49 @@ const positions = [
     { id: 5, name: 'takarító' },
 ]
 
+const Separator = () => {
+    return(<View style={{backgroundColor: 'red', height: 1,}}></View>)
+}
+
+const Empty = () => {
+    return(
+        <View>
+            <Text>Nincs adat!</Text>
+        </View>
+    )
+}
+
+const employees2: any[] = []
+
+
+const Footer = () => {
+    return(
+        <View>
+            <Text>Lábléc</Text>
+        </View>
+    )
+}
+
+const Header = () => {
+    return(
+        <View>
+            <Text>
+                Fejrész
+            </Text>
+        </View>
+    )
+}
+
 const Body = () => {
   return (
     <View style={styles.container}>
           <Text>Dolgozók</Text>
           <FlatList
+              ListHeaderComponent={Header}
+              ListFooterComponent={Footer}
+              ListEmptyComponent={Empty}
+              showsVerticalScrollIndicator={false}
+              ItemSeparatorComponent={Separator}
               data={employees}
               renderItem={({ item }) => (
                   <View style={styles.itemView}>
