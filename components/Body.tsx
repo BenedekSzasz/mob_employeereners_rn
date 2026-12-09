@@ -74,6 +74,7 @@ const Body = () => {
               ListFooterComponent={Footer}
               ListEmptyComponent={Empty}
               showsVerticalScrollIndicator={false}
+              keyExtractor={(item) => item.id.toString()}
               ItemSeparatorComponent={Separator}
               data={employees}
               renderItem={({ item }) => (
